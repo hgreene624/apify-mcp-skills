@@ -11,6 +11,7 @@ Agent Skills ([`skills.sh`](https://skills.sh)) and Streamable HTTP Model Contex
 All 5 servers run over **Streamable HTTP** (`2025-03-26` & `2025-06-18`), are listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=hgreene624) under `io.github.hgreene624/*`, are indexed on [Glama Connectors](https://hgreene624.github.io/studio-docs/mcp/), use transparent **Pay-Per-Event** billing on Apify Store, and charge **$0 on invalid inputs or unresolved misses**.
 
 > **Full quickstart & comparison portal:** [https://hgreene624.github.io/studio-docs/mcp/](https://hgreene624.github.io/studio-docs/mcp/)
+> **1-line `npx` stdio MCP launcher:** [`hgreene624/apify-mcp-launcher`](https://github.com/hgreene624/apify-mcp-launcher) (`npx -y github:hgreene624/apify-mcp-launcher --list`)
 
 ---
 
@@ -174,7 +175,9 @@ claude mcp add --transport http pdf-table-json \
 }
 ```
 
-### Claude Desktop (`claude_desktop_config.json` via `mcp-remote`)
+### Claude Desktop (`claude_desktop_config.json` via thin `npx` launcher)
+
+Use the zero-dependency [`hgreene624/apify-mcp-launcher`](https://github.com/hgreene624/apify-mcp-launcher) package (forwards `APIFY_TOKEN` and optional BYOK env vars over Streamable HTTP with zero transitive dependencies):
 
 ```json
 {
@@ -183,17 +186,18 @@ claude mcp add --transport http pdf-table-json \
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote",
-        "https://hgreene624--pdf-table-json.apify.actor/mcp",
-        "--header",
-        "Authorization: Bearer ${APIFY_TOKEN}"
-      ]
+        "github:hgreene624/apify-mcp-launcher",
+        "pdf-table-json"
+      ],
+      "env": {
+        "APIFY_TOKEN": "apify_api_your_token_here"
+      }
     }
   }
 }
 ```
 
-Replace `pdf-table-json` and the URL slug with any of the 5 server slugs from the catalog table above.
+Replace `pdf-table-json` with any of the 5 server slugs from the catalog table above (`b2b-hiring-techstack-intent`, `domain-techstack-dns-osint`, `pdf-table-json`, `transatlantic-kyb-sanctions`, or `uspto-epo-patent-ip-mcp`), or run `npx -y github:hgreene624/apify-mcp-launcher --list` to inspect all servers and shorthand binaries. (Standard `npx -y mcp-remote https://hgreene624--<slug>.apify.actor/mcp --header "Authorization: Bearer ${APIFY_TOKEN}"` also works.)
 
 ### OpenAI Codex CLI (`~/.codex/config.toml`)
 
