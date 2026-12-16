@@ -1,11 +1,11 @@
 ---
 name: pdf-table-json
-description: Connect to and use the hosted Zero-LLM PDF Table & Document to JSON, CSV & Markdown MCP server on Apify. Use when extracting structured tables from digital PDFs (invoices, financial reports, 10-K schedules, research papers, statements) without LLM hallucinations, reconstructing horizontal and vertical merged cells (colspan/rowspan), stitching multi-page continuation tables, producing reading-order Markdown, heading-grouped RAG sections, or formula-safe CSV, or preflighting PDF page count, encryption, and scanned-page ratio from a public URL or Base64 upload.
+description: Connect to and use the hosted Zero-LLM PDF Table & Document to JSON, CSV & Markdown MCP server on Apify. Use when extracting structured tables from digital or scanned PDFs (built-in local OCR; invoices, financial reports, 10-K schedules, research papers, statements) without LLM hallucinations, reconstructing horizontal and vertical merged cells (colspan/rowspan), stitching multi-page continuation tables, producing reading-order Markdown, heading-grouped RAG sections, or formula-safe CSV, or preflighting PDF page count, encryption, and scanned-page ratio from a public URL or Base64 upload.
 ---
 
 # PDF Table & Document to JSON, CSV & Markdown MCP
 
-Hosted Streamable HTTP MCP server for deterministic, zero-LLM PDF table extraction with merged-cell reconstruction, multi-page table stitching, reading-order Markdown, heading-grouped RAG sections, and spreadsheet-safe CSV.
+Hosted Streamable HTTP MCP server for deterministic, zero-LLM PDF table extraction from digital and scanned PDFs (built-in local RapidOCR ONNX, Apache-2.0, no external OCR API) with merged-cell reconstruction, multi-page table stitching, reading-order Markdown, heading-grouped RAG sections, and spreadsheet-safe CSV.
 
 - **Streamable HTTP Endpoint:** `https://hgreene624--pdf-table-json.apify.actor/mcp`
 - **Apify Store:** `https://apify.com/hgreene624/pdf-table-json`
@@ -44,6 +44,7 @@ claude mcp add --transport http pdf-table-json \
 - Extracting numeric/financial tables from digital PDFs (invoices, 10-K/10-Q filings, bank statements, price lists, research papers) where vision-LLM hallucinations are unacceptable.
 - Rebuilding complex `colspan`/`rowspan` merged header and body cells and stitching multi-page tables while deduplicating repeated headers.
 - Converting digital PDFs into reading-order Markdown, heading-grouped RAG chunks (`sections`), and formula-sanitized CSV for Excel/Sheets/SQL ingestion.
+- Extracting tables from scanned image-only PDFs (scanned invoices, faxed statements): `ocr_mode: "auto"` (default) OCRs scanned pages locally inside the worker; `"force"` OCRs every page; `"off"` skips scanned pages.
 - Processing private or password-protected PDFs directly via `base64_pdf` and optional `pdf_password` without hosting files publicly.
 - Preflighting an unknown PDF with `inspect_pdf_metadata` first to verify page count, encryption, scanned-image ratio, and estimated extraction cost.
 
@@ -67,6 +68,7 @@ Extract structured tables from a PDF URL or Base64 payload with merged-cell reco
 - `pdf_password` (`string`, optional): Optional password for encrypted PDFs.
 - `page_range` (`string`, default `""`): Optional 1-indexed pages/ranges, e.g. `"1-5,10"`.
 - `table_strategy` (`"auto" | "lattice" | "stream" | "hybrid"`, default `"auto"`): Table detection strategy.
+- `ocr_mode` (`"auto" | "force" | "off"`, default `"auto"`): Built-in local OCR for scanned pages. `auto` OCRs only scanned pages, `force` OCRs every page, `off` skips scanned pages.
 - `stitch_multipage_tables` (`boolean`, default `true`): Stitch continuation tables across pages.
 - `fill_merged_cells` (`"lattice_only" | "never" | "aggressive"`, default `"lattice_only"`): Merged-cell fill policy.
 - `merged_cell_mode` (`"repeat" | "first_only"`, default `"repeat"`): Representation of spanned cells across rows.
@@ -90,12 +92,13 @@ Extract structured tables **plus** full reading-order document Markdown, heading
 
 ## Pricing Transparency (Apify Pay-Per-Event)
 
-Billed through your Apify account with up to 60% volume tier discounts on higher Apify plans. **Scanned image-only pages are detected automatically and billed $0 for page extraction.**
+Billed through your Apify account with up to 60% volume tier discounts on higher Apify plans. Scanned pages are OCR'd locally and billed only when OCR extracts text; `ocr_mode: "off"` skips them at `$0`.
 
 | Event | Price | Applies To |
 |---|---:|---|
 | `pdf-document-processed` | `$0.005` / call | `inspect_pdf_metadata` flat preflight fee (or per PDF in Batch mode) |
 | `mcp-extract-call` | `$0.010` / call | Base fee for `extract_pdf_tables` or `extract_pdf_document` via MCP/REST |
-| `pdf-page-extracted` | `$0.001` / page | Per digital text page extracted (`$0` on scanned image-only pages) |
+| `pdf-page-extracted` | `$0.001` / page | Per digital text page extracted |
+| `pdf-page-ocr-extracted` | `$0.005` / page | Per scanned page extracted via built-in local OCR (`$0` when `ocr_mode: "off"` or on OCR failure) |
 
 Free Apify accounts include up to 5 MCP calls per 24-hour window (up to 25 pages / 10 MB per call); any paid Apify plan unlocks full quotas.
