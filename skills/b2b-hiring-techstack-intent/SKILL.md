@@ -1,6 +1,6 @@
 ---
 name: b2b-hiring-techstack-intent
-description: Connect to and use the hosted B2B Hiring Intent, ATS Compensation & SaaS Tech-Stack Intelligence MCP server on Apify. Use when resolving company domains to live Greenhouse, Ashby, Lever (US/EU), SmartRecruiters, or Workable job boards, measuring 7-day and 30-day hiring velocity, extracting salary and equity bands, detecting GTM/SOC 2/HIPAA buying triggers, inspecting DNS SaaS footprints and RDAP domain age, checking SEC EDGAR Form D private funding, searching filtered live job postings, or benchmarking competitor hiring side-by-side.
+description: Connect to and use the hosted B2B Hiring Intent, ATS Compensation & SaaS Tech-Stack Intelligence MCP server on Apify. Use when resolving company domains to live Greenhouse, Ashby, Lever (US/EU), SmartRecruiters, Workable, Workday, or BambooHR job boards, measuring 7-day and 30-day hiring velocity, extracting salary and equity bands, detecting GTM/SOC 2/HIPAA buying triggers, inspecting DNS SaaS footprints and RDAP domain age, checking SEC EDGAR Form D private funding, searching filtered live job postings, or benchmarking competitor hiring side-by-side.
 ---
 
 # B2B Hiring Intent, ATS Compensation & SaaS Tech-Stack Intelligence MCP
@@ -42,7 +42,7 @@ claude mcp add --transport http b2b-hiring-techstack-intent \
 ## When to Use
 
 - Qualifying B2B target accounts by live hiring surges (7-day and 30-day velocity) instead of stale databases.
-- Extracting published base salary bands (USD median min/max) and equity offer percentages from live Greenhouse, Ashby, Lever, SmartRecruiters, and Workable boards.
+- Extracting published base salary bands (USD median min/max) and equity offer percentages from live Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Workday, and BambooHR boards (7 ATS platforms).
 - Spotting GTM and compliance buying triggers (Enterprise AE/SDR expansion, SOC 2, ISO 27001, HIPAA) alongside 90+ DNS-detected SaaS vendors and SEC Form D private funding filings.
 - Searching filtered open roles across up to 10 target domains or benchmarking 2 to 5 competitors side-by-side.
 
@@ -51,7 +51,7 @@ claude mcp add --transport http b2b-hiring-techstack-intent \
 All parameters use exact camelCase names. Personal emails, phone numbers, LinkedIn URLs, and recruiter names are redacted automatically.
 
 ### 1. `resolve_company_ats`
-Resolve a company domain to its verified Greenhouse, Ashby, Lever (US/EU), SmartRecruiters, or Workable job board. Also available at `POST /api/v1/resolve-ats`.
+Resolve a company domain to its verified Greenhouse, Ashby, Lever (US/EU), SmartRecruiters, Workable, Workday (public CXS JSON), or BambooHR job board. Also available at `POST /api/v1/resolve-ats`.
 
 - `domain` (`string`, **required**, 3–255 chars): Target company domain (e.g. `"ramp.com"`).
 - `strictDomainMatch` (`boolean`, default `true`): Verify that any discovered board belongs to the target company before billing.
